@@ -1,5 +1,6 @@
-from datetime import datetime
+from openai import OpenAI
 
+from core.config import AI_API_KEY, AI_MODEL
 from core.memory import Memory
 from core.router import CommandRouter
 
@@ -10,6 +11,13 @@ class ShreeBrain:
         self.name = "SHREE"
         self.memory = Memory()
         self.router = CommandRouter()
+
+        if not AI_API_KEY:
+            raise ValueError(
+                "AI_API_KEY is missing. Add it to your local .env file."
+            )
+
+        self.client = OpenAI(api_key=AI_API_KEY)
 
     def respond(self, message):
 
@@ -28,25 +36,14 @@ class ShreeBrain:
 
             return "Use this format: remember name = value"
 
-        if command_type == "application":
-            return "Application control module is ready to be connected."
-
-        if command_type == "web":
-            return "Web search module is ready to be connected."
-
-        if "hello" in message.lower():
-            return "Hello. I am SHREE AI. How can I assist you?"
-
-        if "who are you" in message.lower():
-            return (
-                "I am SHREE AI, your personal intelligent assistant."
-            )
-
-        if "time" in message.lower():
-            current_time = datetime.now().strftime("%I:%M %p")
-            return f"The current time is {current_time}."
-
-        return (
-            "I understand your request. "
-            "My advanced AI model will handle this task."
+        response = self.client.responses.create(
+            model=AI_MODEL,
+            instructions=(
+                "You are SHREE AI, a helpful personal AI assistant. "
+                "Be clear, concise and useful. "
+                "Do not claim to have performed an action unless you actually did it."
+            ),
+            input=message
         )
+
+        return response.output_text
