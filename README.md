@@ -158,7 +158,7 @@ SHREE AI is built using technologies such as:
 
 1. Clone the repository
 
-git clone https://github.com/YOUR-USERNAME/shree-ai.git
+git clone https://github.com/officiallyhrithik/shree-ai.git
 cd shree-ai
 
 2. Install dependencies
@@ -180,15 +180,13 @@ python main.py
 
 ---
 
-💬 Example
-
 =============================================
              SHREE AI
               v1.0.0
        Personal Intelligent Assistant
 =============================================
 
-You: Hello SHREE
+You: Heii SHREE
 
 SHREE: Hello. How can I assist you?
 
